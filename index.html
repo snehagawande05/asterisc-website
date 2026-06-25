@@ -1,302 +1,1781 @@
  <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Asterisc Technocart — Build What You Learn</title>
-    <meta name="description" content="Asterisc Technocart is a project-based technical training institute offering hands-on programs in Web Development,Full Stack Development,Data Analytics,Data Science and AI.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asterisc Technocrat | AI & Digital Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brand: #6C3FC5;
+    --brand-dark: #4B2A9A;
+    --brand-light: #9B6FE8;
+    --accent: #F97316;
+    --accent-light: #FED7AA;
+    --white: #FFFFFF;
+    --off-white: #F8F7FF;
+    --gray-50: #F9FAFB;
+    --gray-100: #F3F4F6;
+    --gray-200: #E5E7EB;
+    --gray-400: #9CA3AF;
+    --gray-600: #4B5563;
+    --gray-800: #1F2937;
+    --dark: #0D0A1E;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 4px 24px rgba(108,63,197,0.10);
+    --shadow-lg: 0 16px 48px rgba(108,63,197,0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--white);
+    color: var(--gray-800);
+    overflow-x: hidden;
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    background: var(--brand);
+    color: rgba(255,255,255,0.92);
+    font-size: 0.8rem;
+    padding: 6px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .topbar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .topbar a { color: inherit; text-decoration: none; }
+  .topbar-right { display: flex; gap: 20px; align-items: center; }
+
+  /* ── NAVBAR ── */
+  nav {
+    background: var(--white);
+    box-shadow: 0 2px 16px rgba(108,63,197,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+    gap: 16px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 40px; height: 40px;
+    background: var(--brand);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+  }
+  .logo-text { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 800; color: var(--brand); line-height: 1.1; }
+  .logo-sub { font-size: 0.62rem; color: var(--gray-400); font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; }
+
+  .nav-links {
+    display: flex;
+    gap: 2px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--gray-600);
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 8px;
+    transition: all 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    color: var(--brand);
+    background: rgba(108,63,197,0.07);
+  }
+  .nav-cta {
+    background: var(--brand);
+    color: #fff !important;
+    padding: 8px 20px !important;
+    border-radius: 50px !important;
+  }
+  .nav-cta:hover { background: var(--brand-dark) !important; color: #fff !important; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 95vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(13,10,30,0.88) 0%, rgba(108,63,197,0.55) 60%, rgba(249,115,22,0.25) 100%);
+    z-index: 1;
+  }
+  /* Animated particle dots */
+  .hero-particles {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
+  }
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    animation: float linear infinite;
+  }
+  @keyframes float {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-100px) scale(1); opacity: 0; }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 3;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    width: 100%;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    backdrop-filter: blur(12px);
+    padding: 6px 16px;
+    border-radius: 50px;
+    color: rgba(255,255,255,0.9);
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin-bottom: 24px;
+  }
+  .hero-badge-dot { width: 8px; height: 8px; background: #22C55E; border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(1.3)} }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .hero h1 .accent-text {
+    background: linear-gradient(90deg, #F97316, #FBBF24);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-desc {
+    color: rgba(255,255,255,0.82);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 32px;
+    max-width: 500px;
+  }
+  .hero-btns {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 8px 24px rgba(249,115,22,0.4);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(249,115,22,0.5); }
+  .btn-outline {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    border: 1.5px solid rgba(255,255,255,0.3);
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    backdrop-filter: blur(8px);
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.18); transform: translateY(-2px); }
+
+  /* Hero right card */
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .hero-stats-card {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.18);
+    backdrop-filter: blur(20px);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .stat-item { text-align: center; }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800; color: #fff; line-height: 1; }
+  .stat-num span { font-size: 1.4rem; color: var(--accent); }
+  .stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.7); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .hero-trust {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    backdrop-filter: blur(12px);
+    border-radius: var(--radius-sm);
+    padding: 16px 20px;
+    color: rgba(255,255,255,0.85);
+    font-size: 0.83rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .trust-badge { background: var(--accent); color: #fff; font-size: 0.7rem; padding: 4px 10px; border-radius: 50px; font-weight: 700; white-space: nowrap; }
+
+  /* Scroll indicator */
+  .scroll-down {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: rgba(255,255,255,0.6);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .scroll-line {
+    width: 1.5px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.6), transparent);
+    animation: scrollAnim 1.8s ease-in-out infinite;
+  }
+  @keyframes scrollAnim { 0%,100%{opacity:1;transform:scaleY(1)} 50%{opacity:0.3;transform:scaleY(0.5)} }
+
+  /* ── SECTION HELPERS ── */
+  section { padding: 96px 24px; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--brand);
+    background: rgba(108,63,197,0.08);
+    padding: 5px 14px;
+    border-radius: 50px;
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 800;
+    color: var(--dark);
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .section-desc { color: var(--gray-600); font-size: 1rem; line-height: 1.7; max-width: 560px; }
+  .text-center { text-align: center; }
+  .text-center .section-desc { margin: 0 auto; }
+
+  /* ── AI PARTNERS ── */
+  .partners-section {
+    padding: 48px 24px;
+    background: var(--gray-50);
+    border-top: 1px solid var(--gray-200);
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .partners-label {
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 28px;
+  }
+  .partners-track {
+    overflow: hidden;
+    position: relative;
+  }
+  .partners-track::before, .partners-track::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 80px;
+    z-index: 2;
+  }
+  .partners-track::before { left: 0; background: linear-gradient(to right, var(--gray-50), transparent); }
+  .partners-track::after { right: 0; background: linear-gradient(to left, var(--gray-50), transparent); }
+  .partners-row {
+    display: flex;
+    gap: 48px;
+    animation: scroll 28s linear infinite;
+    width: max-content;
+  }
+  @keyframes scroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  .partner-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 50px;
+    padding: 10px 20px;
+    white-space: nowrap;
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--gray-600);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .partner-chip .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+  }
+
+  /* ── ABOUT ── */
+  .about-section { background: var(--white); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-img-wrap {
+    border-radius: 24px;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .about-img-inner {
+    padding: 40px;
+    text-align: center;
+  }
+  .about-big-icon { font-size: 5rem; margin-bottom: 16px; }
+  .about-img-title { font-family: 'Syne', sans-serif; font-size: 1.4rem; color: #fff; font-weight: 700; }
+  .about-img-sub { color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-top: 8px; }
+
+  .iso-badge {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    background: var(--accent);
+    color: #fff;
+    padding: 16px 20px;
+    border-radius: var(--radius-sm);
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+  }
+  .iso-badge .big { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 800; }
+  .iso-badge .small { font-size: 0.7rem; opacity: 0.9; margin-top: 2px; }
+
+  .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+  .feature-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    background: var(--off-white);
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(108,63,197,0.1);
+  }
+  .feature-chip-icon { font-size: 1.3rem; }
+  .feature-chip-text { font-size: 0.85rem; font-weight: 600; color: var(--gray-700); }
+
+  /* ── SERVICES ── */
+  .services-section { background: var(--off-white); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 56px;
+  }
+  .service-card {
+    background: var(--white);
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    transition: all 0.3s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--brand), var(--accent));
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: rgba(108,63,197,0.2); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon-wrap {
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+  .service-card h3 { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; color: var(--dark); }
+  .service-card p { font-size: 0.875rem; color: var(--gray-600); line-height: 1.7; }
+  .service-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 16px;
+    color: var(--brand);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: gap 0.2s;
+  }
+  .service-link:hover { gap: 10px; }
+
+  /* AI/ML highlight card */
+  .service-card.highlight {
+    background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+    border-color: var(--brand);
+    color: #fff;
+  }
+  .service-card.highlight h3 { color: #fff; }
+  .service-card.highlight p { color: rgba(255,255,255,0.82); }
+  .service-card.highlight .service-link { color: rgba(255,255,255,0.9); }
+
+  /* ── WHY CHOOSE US ── */
+  .why-section { background: var(--white); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .why-items { display: grid; gap: 24px; margin-top: 32px; }
+  .why-item {
+    display: flex;
+    gap: 20px;
+    padding: 20px 24px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--gray-200);
+    transition: all 0.2s;
+  }
+  .why-item:hover { background: var(--off-white); border-color: rgba(108,63,197,0.2); }
+  .why-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--brand); opacity: 0.25; line-height: 1; min-width: 48px; }
+  .why-body h4 { font-weight: 700; margin-bottom: 6px; color: var(--dark); }
+  .why-body p { font-size: 0.875rem; color: var(--gray-600); line-height: 1.65; }
+  .why-visual {
+    background: linear-gradient(135deg, var(--off-white) 0%, rgba(108,63,197,0.06) 100%);
+    border-radius: 24px;
+    padding: 40px;
+    border: 1px solid var(--gray-200);
+  }
+  .why-big-stat { text-align: center; padding: 24px 0; border-bottom: 1px solid var(--gray-200); margin-bottom: 24px; }
+  .why-big-stat .num { font-family: 'Syne', sans-serif; font-size: 4rem; font-weight: 800; background: linear-gradient(135deg, var(--brand), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .why-big-stat .label { font-size: 0.88rem; color: var(--gray-600); margin-top: 4px; }
+  .why-mini-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .mini-stat { text-align: center; padding: 16px; background: #fff; border-radius: var(--radius-sm); }
+  .mini-stat .n { font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--brand); }
+  .mini-stat .l { font-size: 0.75rem; color: var(--gray-400); margin-top: 2px; }
+
+  /* ── PRICING ── */
+  .pricing-section { background: var(--off-white); }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 56px;
+  }
+  .pricing-card {
+    background: var(--white);
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: 36px 32px;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .pricing-card.popular {
+    background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+    border-color: var(--brand);
+    transform: scale(1.04);
+    box-shadow: var(--shadow-lg);
+  }
+  .pricing-card:hover:not(.popular) { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .popular-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 50px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .plan-name { font-size: 0.8rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--brand); margin-bottom: 8px; }
+  .pricing-card.popular .plan-name { color: rgba(255,255,255,0.7); }
+  .plan-sub { font-size: 0.82rem; color: var(--gray-400); margin-bottom: 24px; }
+  .pricing-card.popular .plan-sub { color: rgba(255,255,255,0.6); }
+  .plan-price { font-family: 'Syne', sans-serif; font-size: 2.8rem; font-weight: 800; color: var(--dark); line-height: 1; margin-bottom: 4px; }
+  .pricing-card.popular .plan-price { color: #fff; }
+  .plan-price span { font-size: 1rem; color: var(--gray-400); font-weight: 400; }
+  .pricing-card.popular .plan-price span { color: rgba(255,255,255,0.6); }
+  .plan-divider { border: none; border-top: 1px solid var(--gray-200); margin: 24px 0; }
+  .pricing-card.popular .plan-divider { border-color: rgba(255,255,255,0.2); }
+  .plan-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+  .plan-features li { display: flex; align-items: center; gap: 10px; font-size: 0.875rem; color: var(--gray-600); }
+  .pricing-card.popular .plan-features li { color: rgba(255,255,255,0.85); }
+  .plan-features li::before { content: '✓'; width: 20px; height: 20px; background: rgba(108,63,197,0.1); color: var(--brand); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; flex-shrink: 0; }
+  .pricing-card.popular .plan-features li::before { background: rgba(255,255,255,0.15); color: #fff; }
+  .btn-plan {
+    width: 100%;
+    padding: 13px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border: 1.5px solid var(--brand);
+    background: transparent;
+    color: var(--brand);
+    transition: all 0.2s;
+  }
+  .btn-plan:hover { background: var(--brand); color: #fff; }
+  .pricing-card.popular .btn-plan { background: #fff; color: var(--brand); border-color: #fff; }
+  .pricing-card.popular .btn-plan:hover { background: rgba(255,255,255,0.85); }
+
+  /* ── INTERNSHIP / CAREER ── */
+  .opp-section { background: var(--white); }
+  .opp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 56px;
+  }
+  .opp-card {
+    border-radius: var(--radius);
+    overflow: hidden;
+    position: relative;
+    min-height: 340px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 36px;
+  }
+  .opp-card-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .opp-card-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(to top, rgba(13,10,30,0.9) 0%, rgba(13,10,30,0.4) 60%, transparent 100%);
+  }
+  .opp-card-content { position: relative; z-index: 2; }
+  .opp-tag {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 50px;
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .opp-card h3 { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800; color: #fff; margin-bottom: 10px; }
+  .opp-card p { color: rgba(255,255,255,0.8); font-size: 0.88rem; line-height: 1.65; margin-bottom: 20px; }
+  .btn-opp {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.15);
+    border: 1.5px solid rgba(255,255,255,0.3);
+    color: #fff;
+    padding: 10px 22px;
+    border-radius: 50px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    backdrop-filter: blur(8px);
+    transition: all 0.2s;
+  }
+  .btn-opp:hover { background: rgba(255,255,255,0.25); }
+  .opp-roles {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .role-tag {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.9);
+    font-size: 0.75rem;
+    padding: 4px 12px;
+    border-radius: 50px;
+  }
+
+  /* ── BLOG ── */
+  .blog-section { background: var(--off-white); }
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 56px;
+  }
+  .blog-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1.5px solid var(--gray-200);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .blog-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .blog-img {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .blog-cat {
+    position: absolute;
+    top: 14px; left: 14px;
+    background: var(--brand);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 50px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .blog-body { padding: 22px 24px; }
+  .blog-meta { font-size: 0.78rem; color: var(--gray-400); margin-bottom: 10px; display: flex; gap: 12px; }
+  .blog-card h3 { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; color: var(--dark); margin-bottom: 10px; line-height: 1.4; }
+  .blog-card p { font-size: 0.83rem; color: var(--gray-600); line-height: 1.6; margin-bottom: 16px; }
+  .read-more { color: var(--brand); font-size: 0.83rem; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; transition: gap 0.2s; }
+  .read-more:hover { gap: 8px; }
+
+  /* ── VIDEO & PHOTO ── */
+  .media-section { background: var(--dark); padding: 96px 24px; }
+  .media-section .section-title { color: #fff; }
+  .media-section .section-desc { color: rgba(255,255,255,0.65); }
+  .media-tabs {
+    display: flex;
+    gap: 4px;
+    background: rgba(255,255,255,0.08);
+    padding: 4px;
+    border-radius: 50px;
+    width: fit-content;
+    margin: 32px auto 40px;
+  }
+  .media-tab {
+    padding: 9px 24px;
+    border-radius: 50px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: rgba(255,255,255,0.6);
+    transition: all 0.2s;
+    border: none;
+    background: transparent;
+  }
+  .media-tab.active { background: var(--brand); color: #fff; }
+  .video-showcase {
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    aspect-ratio: 16/7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .video-play-btn {
+    width: 80px; height: 80px;
+    background: var(--brand);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem;
+    cursor: pointer;
+    box-shadow: 0 0 0 20px rgba(108,63,197,0.15);
+    animation: ripple 2s ease-in-out infinite;
+  }
+  @keyframes ripple { 0%,100%{box-shadow:0 0 0 0 rgba(108,63,197,0.3)} 50%{box-shadow:0 0 0 24px rgba(108,63,197,0)} }
+  .video-label { position: absolute; bottom: 28px; left: 28px; color: rgba(255,255,255,0.8); font-size: 0.88rem; }
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .photo-item {
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .photo-item:hover { transform: scale(1.02); border-color: rgba(108,63,197,0.5); }
+
+  /* ── TESTIMONIALS ── */
+  .testi-section { background: var(--white); }
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 56px;
+  }
+  .testi-card {
+    background: var(--off-white);
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: 28px;
+    transition: all 0.3s;
+  }
+  .testi-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: rgba(108,63,197,0.15); }
+  .stars { color: #F59E0B; font-size: 0.9rem; margin-bottom: 14px; letter-spacing: 2px; }
+  .testi-text { font-size: 0.88rem; color: var(--gray-600); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--brand), var(--accent));
+    display: flex; align-items: center; justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .testi-name { font-weight: 700; font-size: 0.9rem; color: var(--dark); }
+  .testi-role { font-size: 0.78rem; color: var(--gray-400); }
+
+  /* ── TEAM ── */
+  .team-section { background: var(--off-white); }
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 56px;
+  }
+  .team-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1.5px solid var(--gray-200);
+    text-align: center;
+    transition: all 0.3s;
+  }
+  .team-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: rgba(108,63,197,0.2); }
+  .team-avatar-wrap {
+    padding: 28px 28px 16px;
+  }
+  .team-avatar {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--brand) 0%, var(--accent) 100%);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+  }
+  .team-body { padding: 0 20px 24px; }
+  .team-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; color: var(--dark); margin-bottom: 4px; }
+  .team-role { font-size: 0.78rem; color: var(--brand); font-weight: 600; }
+  .team-social { margin-top: 14px; display: flex; gap: 8px; justify-content: center; }
+  .social-btn {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--gray-100);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    color: var(--gray-600);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .social-btn:hover { background: var(--brand); color: #fff; }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+    padding: 96px 24px;
+  }
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .contact-left h2 { font-family: 'Syne', sans-serif; font-size: 2.4rem; font-weight: 800; color: #fff; margin-bottom: 16px; line-height: 1.15; }
+  .contact-left p { color: rgba(255,255,255,0.75); font-size: 1rem; line-height: 1.7; margin-bottom: 32px; }
+  .contact-info-list { display: flex; flex-direction: column; gap: 16px; }
+  .contact-info-item { display: flex; gap: 14px; align-items: flex-start; }
+  .contact-info-icon {
+    width: 40px; height: 40px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .contact-info-text .label { font-size: 0.75rem; color: rgba(255,255,255,0.55); margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .contact-info-text .val { color: #fff; font-weight: 600; font-size: 0.9rem; }
+  .contact-form-card {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 36px;
+    box-shadow: var(--shadow-lg);
+  }
+  .form-title { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--dark); margin-bottom: 24px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+  .form-group label { font-size: 0.82rem; font-weight: 600; color: var(--gray-600); }
+  .form-group input, .form-group select, .form-group textarea {
+    padding: 11px 14px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    color: var(--dark);
+    font-family: 'Inter', sans-serif;
+    background: var(--gray-50);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--brand);
+    background: #fff;
+  }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .btn-submit {
+    width: 100%;
+    padding: 14px;
+    background: var(--brand);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Inter', sans-serif;
+  }
+  .btn-submit:hover { background: var(--brand-dark); transform: translateY(-1px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    padding: 72px 24px 24px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 56px;
+  }
+  .footer-brand-text { color: rgba(255,255,255,0.6); font-size: 0.875rem; line-height: 1.7; margin: 16px 0 24px; max-width: 280px; }
+  .footer-social { display: flex; gap: 10px; }
+  .footer-social a {
+    width: 36px; height: 36px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.6);
+    font-size: 0.8rem;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .footer-social a:hover { background: var(--brand); color: #fff; border-color: var(--brand); }
+  .footer-col h4 { color: #fff; font-weight: 700; font-size: 0.9rem; margin-bottom: 20px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a { color: rgba(255,255,255,0.55); font-size: 0.85rem; text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--brand-light); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .footer-bottom p { color: rgba(255,255,255,0.4); font-size: 0.82rem; }
+  .footer-bottom a { color: var(--brand-light); text-decoration: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 960px) {
+    .hero-content { grid-template-columns: 1fr; gap: 40px; }
+    .hero-right { display: none; }
+    .about-grid, .why-grid, .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+    .services-grid, .blog-grid, .testi-grid, .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+    .team-grid { grid-template-columns: repeat(2, 1fr); }
+    .opp-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .pricing-card.popular { transform: scale(1); }
+    .photo-grid { grid-template-columns: repeat(2, 1fr); }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 640px) {
+    section { padding: 64px 16px; }
+    .services-grid, .blog-grid, .testi-grid, .pricing-grid, .team-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2rem; }
+    .photo-grid { grid-template-columns: 1fr; }
+  }
+</style>
 </head>
 <body>
 
-<header class="nav" id="top">
-  <div class="nav__inner">
-    <a href="#top" class="brand">
-      <span class="brand__mark">*</span>
-      <span class="brand__word">Asterisc<small>Technocart</small></span>
-    </a>
-    <nav class="nav__links" id="navLinks">
-      <a href="#about">About</a>
-      <a href="#programs">Programs</a>
-      <a href="#roadmap">Roadmap</a>
-      <a href="#why">Why Us</a>
-      <a href="#contact" class="nav__cta">Talk to a Mentor</a>
-    </nav>
-    <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <span>📍 Nagpur's Leading Website Design & Digital Marketing Company</span>
+    <div class="topbar-right">
+      <a href="tel:917744822228">📞 +91-7744822228</a>
+      <a href="mailto:hello@asterisc.in">✉️ hello@asterisc.in</a>
+    </div>
   </div>
-</header>
+</div>
 
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#">
+      <div class="logo-icon">AT</div>
+      <div>
+        <div class="logo-text">AsteriscTechnocrat</div>
+        <div class="logo-sub">ISO 9001:2015 Certified</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#careers">Careers</a></li>
+      <li><a href="#internship">Internship</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO with video background -->
 <section class="hero">
-  <div class="hero__pattern" aria-hidden="true"></div>
-  <div class="hero__inner">
-    <p class="eyebrow">ASTERISC TECHNOCART</p>
-    <h1 class="hero__title">Learn the tech.<br>Build the project.<br><span class="accent-text">Own the skill.</span></h1>
-    <p class="hero__sub">Hands-on training in ,Data Analytics,Full Stack Development,Web development and Artificial Intellegence — for students who want a working project on their resume, not just a certificate on the wall.</p>
-    <div class="hero__cta">
-      <a href="#programs" class="btn btn--primary">View Programs</a>
-      <a href="#contact" class="btn btn--ghost">Talk to a Mentor</a>
-    </div>
-  </div>
-  <div class="stats">
-    <div class="stat"><span class="stat__num">12+</span><span class="stat__label">Programs</span></div>
-    <div class="stat"><span class="stat__num">2,400+</span><span class="stat__label">Students trained</span></div>
-    <div class="stat"><span class="stat__num">500+</span><span class="stat__label">Projects delivered</span></div>
-    <div class="stat"><span class="stat__num">4.8</span><span class="stat__label">Avg. mentor rating</span></div>
-  </div>
-</section>
+  <!-- Animated video-like background -->
+  <div class="hero-overlay"></div>
+  <!-- Background gradient that simulates a tech video -->
+  <div style="position:absolute;inset:0;z-index:0;background: linear-gradient(135deg,#0D0A1E 0%,#1a0d3d 25%,#2d1065 50%,#1a0d3d 75%,#0D0A1E 100%);"></div>
+  <!-- Animated grid lines -->
+  <div style="position:absolute;inset:0;z-index:1;background-image:linear-gradient(rgba(108,63,197,0.15) 1px,transparent 1px),linear-gradient(90deg,rgba(108,63,197,0.15) 1px,transparent 1px);background-size:60px 60px;"></div>
+  <!-- Animated circles -->
+  <div style="position:absolute;top:-100px;right:-100px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(108,63,197,0.3) 0%,transparent 70%);z-index:1;animation:spin 20s linear infinite;"></div>
+  <div style="position:absolute;bottom:-150px;left:-150px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(249,115,22,0.2) 0%,transparent 70%);z-index:1;"></div>
 
-<section class="about" id="about">
-  <div class="section__inner about__grid">
-    <div class="about__copy">
-      <p class="eyebrow eyebrow--dark">ABOUT US</p>
-      <h2 class="section__title">Training built around one rule: if you can't demo it, you haven't learned it.</h2>
-      <p class="body-lg">Asterisc Technocart is a project-based technical training institute. We work with engineering and diploma students who want to walk out with a working build, a clear understanding of how it works, and the confidence to explain it in an interview.</p>
-      <p>Every program is taught by practicing engineers, runs in small batches, and is structured around a real software project from day one — not slides.</p>
-    </div>
-    <div class="about__points">
-      <div class="point">
-        <span class="point__mark">*</span>
-        <div>
-          <h3>Industry mentors</h3>
-          <p>Trained by engineers currently working in the field, not full-time lecturers.</p>
-        </div>
+  <!-- Floating particles -->
+  <div class="hero-particles">
+    <div class="particle" style="width:6px;height:6px;left:10%;animation-duration:12s;animation-delay:0s"></div>
+    <div class="particle" style="width:4px;height:4px;left:25%;animation-duration:15s;animation-delay:2s"></div>
+    <div class="particle" style="width:8px;height:8px;left:40%;animation-duration:10s;animation-delay:4s"></div>
+    <div class="particle" style="width:5px;height:5px;left:60%;animation-duration:13s;animation-delay:1s"></div>
+    <div class="particle" style="width:7px;height:7px;left:75%;animation-duration:11s;animation-delay:3s"></div>
+    <div class="particle" style="width:4px;height:4px;left:90%;animation-duration:14s;animation-delay:5s"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        AI-Powered Digital Solutions — Nagpur's #1
       </div>
-      <div class="point">
-        <span class="point__mark">*</span>
-        <div>
-          <h3>Small batches</h3>
-          <p>Capped batch sizes so every student gets hands-on lab time, every session.</p>
-        </div>
-      </div>
-      <div class="point">
-        <span class="point__mark">*</span>
-        <div>
-          <h3>Real setups</h3>
-          <p>Kits and professional environments students keep using long after the course ends.</p>
-        </div>
+      <h1>
+        Transform Your Business with
+        <span class="accent-text">Intelligent Technology</span>
+      </h1>
+      <p class="hero-desc">
+        Asterisc Technocrat is Central India's most trusted IT company — delivering AI/ML, Cloud, Web, and Mobile solutions that drive measurable growth for businesses worldwide.
+      </p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">🚀 Get Free Quote</a>
+        <a href="#services" class="btn-outline">Explore Services →</a>
       </div>
     </div>
-  </div>
-</section>
 
-<section class="programs" id="programs">
-  <div class="section__inner">
-    <p class="eyebrow eyebrow--dark">PROGRAMS</p>
-    <h2 class="section__title">Pick a track. Build something real.</h2>
-    <p class="body-lg section__sub">Every program ends in a working demo, not just a written test.</p>
-
-    <div class="program-grid">
-
-      <article class="program-card">
-        <span class="program-card__code">AT-101</span>
-        <h3>Full Stack Devlopment</h3>
-        <p>Full Stack Development means building a complete website from scratch, covering both the Frontend (user interface) and the Backend (server logic and database)</p>
-        <span class="program-card__meta">6 weeks · Beginner friendly</span>
-      </article>
-
-      <article class="program-card">
-        <span class="program-card__code">AT-102</span>
-        <h3>Web Development (MERN)</h3>
-        <p>Design, build and deploy a full-stack web app using MongoDB, Express, React and Node.</p>
-        <span class="program-card__meta">8 weeks · Beginner friendly</span>
-      </article>
-
-      <article class="program-card">
-        <span class="program-card__code">AT-103</span>
-        <h3>Data Science</h3>
-        <p>The art of turning raw, complex data into actionable business insights through predictive modeling and advanced analytics.</p>
-        <span class="program-card__meta">4 weeks · Beginner friendly</span>
-      </article>
-
-      <article class="program-card">
-        <span class="program-card__code">AT-104</span>
-        <h3>Artificial Intilligence</h3>
-        <p>Artificial Intelligence (AI) is the science of training computers and machines to think, learn, and make decisions like human intelligence to solve complex problems.</p>
-        <span class="program-card__meta">6 weeks · Intermediate</span>
-      </article>
-
-      <article class="program-card">
-        <span class="program-card__code">AT-105</span>
-        <h3>Data Analytics</h3>
-        <p>Turn raw data into actionable insights using Python, statistical models, and interactive data dashboards.</p>
-        <span class="program-card__meta">8 weeks · Intermediate</span>
-      </article>
-
-      <article class="program-card">
-        <span class="program-card__code">AT-106</span>
-        <h3>Final Year Project Mentorship</h3>
-        <p>One-on-one guidance to plan, build and defend your final year engineering project.</p>
-        <span class="program-card__meta">Custom duration</span>
-      </article>
-
+    <div class="hero-right">
+      <div class="hero-stats-card">
+        <div class="stat-item">
+          <div class="stat-num">70<span>+</span></div>
+          <div class="stat-label">Happy Clients</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">100<span>+</span></div>
+          <div class="stat-label">Projects Done</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">22<span>+</span></div>
+          <div class="stat-label">Team Members</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">5<span>★</span></div>
+          <div class="stat-label">Google Rating</div>
+        </div>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-badge">ISO 9001:2015</div>
+        <span>Internationally certified — Central India's highest-rated IT company on Google Reviews</span>
+      </div>
     </div>
+  </div>
+
+  <div class="scroll-down">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
   </div>
 </section>
 
-<section class="roadmap" id="roadmap">
-  <div class="hero__pattern hero__pattern--roadmap" aria-hidden="true"></div>
-  <div class="section__inner">
-    <p class="eyebrow">YOUR PATH</p>
-    <h2 class="section__title section__title--light">Your roadmap through Asterisc</h2>
-    <p class="body-lg section__sub section__sub--light">Six checkpoints between "interested" and "I built this."</p>
+<!-- AI PARTNERS TICKER -->
+<div class="partners-section">
+  <p class="partners-label">Powered by & working with leading AI platforms</p>
+  <div class="partners-track">
+    <div class="partners-row">
+      <div class="partner-chip"><span class="dot" style="background:#10A37F"></span> OpenAI</div>
+      <div class="partner-chip"><span class="dot" style="background:#6C3FC5"></span> Anthropic Claude</div>
+      <div class="partner-chip"><span class="dot" style="background:#4285F4"></span> Google Gemini</div>
+      <div class="partner-chip"><span class="dot" style="background:#0078D4"></span> Microsoft Azure AI</div>
+      <div class="partner-chip"><span class="dot" style="background:#FF9900"></span> AWS SageMaker</div>
+      <div class="partner-chip"><span class="dot" style="background:#1DA1F2"></span> TensorFlow</div>
+      <div class="partner-chip"><span class="dot" style="background:#EE4C2C"></span> PyTorch</div>
+      <div class="partner-chip"><span class="dot" style="background:#F7931E"></span> Hugging Face</div>
+      <div class="partner-chip"><span class="dot" style="background:#2496ED"></span> Docker</div>
+      <div class="partner-chip"><span class="dot" style="background:#326CE5"></span> Kubernetes</div>
+      <!-- Duplicate for seamless scroll -->
+      <div class="partner-chip"><span class="dot" style="background:#10A37F"></span> OpenAI</div>
+      <div class="partner-chip"><span class="dot" style="background:#6C3FC5"></span> Anthropic Claude</div>
+      <div class="partner-chip"><span class="dot" style="background:#4285F4"></span> Google Gemini</div>
+      <div class="partner-chip"><span class="dot" style="background:#0078D4"></span> Microsoft Azure AI</div>
+      <div class="partner-chip"><span class="dot" style="background:#FF9900"></span> AWS SageMaker</div>
+      <div class="partner-chip"><span class="dot" style="background:#1DA1F2"></span> TensorFlow</div>
+      <div class="partner-chip"><span class="dot" style="background:#EE4C2C"></span> PyTorch</div>
+      <div class="partner-chip"><span class="dot" style="background:#F7931E"></span> Hugging Face</div>
+      <div class="partner-chip"><span class="dot" style="background:#2496ED"></span> Docker</div>
+      <div class="partner-chip"><span class="dot" style="background:#326CE5"></span> Kubernetes</div>
+    </div>
+  </div>
+</div>
 
-    <div class="timeline">
-
-      <div class="timeline__item">
-        <div class="timeline__node">*</div>
-        <div class="timeline__card">
-          <span class="timeline__step">Step 01</span>
-          <h3>Enroll &amp; orientation</h3>
-          <p>Pick your track, meet your mentor, and walk through the lab setup before week one starts.</p>
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-img-wrap">
+          <div class="about-img-inner">
+            <div class="about-big-icon">🏆</div>
+            <div class="about-img-title">Central India's #1 IT Company</div>
+            <div class="about-img-sub">Trusted by 70+ clients across the globe</div>
+          </div>
+        </div>
+        <div class="iso-badge">
+          <div class="big">ISO 9001:2015</div>
+          <div class="small">Internationally Certified</div>
         </div>
       </div>
-
-      <div class="timeline__item">
-        <div class="timeline__node">*</div>
-        <div class="timeline__card">
-          <span class="timeline__step">Step 02</span>
-          <h3>Foundation phase</h3>
-          <p>Core concepts and tools — just enough theory to understand what you're about to build.</p>
+      <div>
+        <div class="section-eyebrow">About Us</div>
+        <h2 class="section-title">Building the Future with Technology & Innovation</h2>
+        <p class="section-desc">
+          Asterisc Technocrat is an ISO 9001:2015 internationally certified company and Central India's highest-rated IT firm on Google Reviews. We deliver impressive business IT solutions and AI-powered services to clients across the world.
+        </p>
+        <p style="color:var(--gray-600);font-size:0.9rem;line-height:1.7;margin-top:16px;">
+          Our dedicated team combines cutting-edge technology expertise with deep domain knowledge to drive digital transformation. We care about our employees and clients equally — fostering a growth culture where every individual thrives.
+        </p>
+        <div class="about-features">
+          <div class="feature-chip"><span class="feature-chip-icon">🏅</span><span class="feature-chip-text">Award Winning</span></div>
+          <div class="feature-chip"><span class="feature-chip-icon">👩‍💼</span><span class="feature-chip-text">Professional Staff</span></div>
+          <div class="feature-chip"><span class="feature-chip-icon">🕐</span><span class="feature-chip-text">24/7 Support</span></div>
+          <div class="feature-chip"><span class="feature-chip-icon">💰</span><span class="feature-chip-text">Fair Pricing</span></div>
         </div>
       </div>
-
-      <div class="timeline__item">
-        <div class="timeline__node">*</div>
-        <div class="timeline__card">
-          <span class="timeline__step">Step 03</span>
-          <h3>Project sprint</h3>
-          <p>Hands-on build of a real working project, in lab, with a mentor checking in at every milestone.</p>
-        </div>
-      </div>
-
-      <div class="timeline__item">
-        <div class="timeline__node">*</div>
-        <div class="timeline__card">
-          <span class="timeline__step">Step 04</span>
-          <h3>Review &amp; certification</h3>
-          <p>Demo day in front of mentors and peers, followed by your certificate and project report.</p>
-        </div>
-      </div>
-
-      <div class="timeline__item">
-        <div class="timeline__node">*</div>
-        <div class="timeline__card">
-          <span class="timeline__step">Step 05</span>
-          <h3>Internship exposure</h3>
-          <p>Optional industry exposure or internship placement support for qualifying students.</p>
-        </div>
-      </div>
-
-      <div class="timeline__item">
-        <div class="timeline__node">*</div>
-        <div class="timeline__card">
-          <span class="timeline__step">Step 06</span>
-          <h3>Career support</h3>
-          <p>Resume review, interview prep and access to the Asterisc alumni network.</p>
-        </div>
-      </div>
-
     </div>
   </div>
 </section>
 
-<section class="why" id="why">
-  <div class="section__inner">
-    <p class="eyebrow eyebrow--dark">WHY ASTERISC</p>
-    <h2 class="section__title">What you actually get</h2>
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-eyebrow">Our Services</div>
+      <h2 class="section-title">Complete Digital & AI Solutions</h2>
+      <p class="section-desc">We provide end-to-end technology services — from AI/ML and Cloud to Web, Mobile, and Digital Marketing.</p>
+    </div>
+    <div class="services-grid">
+      <!-- AI/ML Highlight -->
+      <div class="service-card highlight">
+        <div class="service-icon-wrap" style="background:rgba(255,255,255,0.15)">🤖</div>
+        <h3>AI & Machine Learning</h3>
+        <p>Custom AI models, NLP, computer vision, predictive analytics, and automation solutions that give your business an intelligent edge.</p>
+        <a href="#" class="service-link">Explore AI Services →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon-wrap" style="background:rgba(108,63,197,0.08)">📊</div>
+        <h3>Data Analysis & BI</h3>
+        <p>Turn raw data into actionable business insights with advanced analytics dashboards, data pipelines, and visualization tools.</p>
+        <a href="#" class="service-link">Learn More →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon-wrap" style="background:rgba(249,115,22,0.08)">☁️</div>
+        <h3>Cloud Solutions</h3>
+        <p>AWS, Azure, and GCP architecture, cloud migration, DevOps automation, and scalable infrastructure for enterprise growth.</p>
+        <a href="#" class="service-link">Learn More →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon-wrap" style="background:rgba(16,163,127,0.08)">🌐</div>
+        <h3>Website Design</h3>
+        <p>Stunning, responsive websites with modern UX, fast performance, and seamless integrations built for conversions.</p>
+        <a href="#" class="service-link">Learn More →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon-wrap" style="background:rgba(108,63,197,0.08)">📱</div>
+        <h3>Mobile Applications</h3>
+        <p>Native and cross-platform Android & iOS apps with intuitive design, robust security, and high performance.</p>
+        <a href="#" class="service-link">Learn More →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon-wrap" style="background:rgba(249,115,22,0.08)">📢</div>
+        <h3>Digital Marketing</h3>
+        <p>SEO, social media, Google Ads, and content marketing strategies that drive traffic, leads, and revenue growth.</p>
+        <a href="#" class="service-link">Learn More →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon-wrap" style="background:rgba(16,163,127,0.08)">🛒</div>
+        <h3>E-Commerce Solutions</h3>
+        <p>Full-featured online stores with payment gateways, inventory management, and optimized checkout experiences.</p>
+        <a href="#" class="service-link">Learn More →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon-wrap" style="background:rgba(108,63,197,0.08)">🎨</div>
+        <h3>Graphic & UI Design</h3>
+        <p>Logos, branding, brochures, packaging, social media creatives, and UI/UX design that makes your brand unforgettable.</p>
+        <a href="#" class="service-link">Learn More →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon-wrap" style="background:rgba(249,115,22,0.08)">🔗</div>
+        <h3>IoT & Integration</h3>
+        <p>Internet of Things solutions, API integrations, smart device connectivity, and embedded systems development.</p>
+        <a href="#" class="service-link">Learn More →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why-section">
+  <div class="container">
     <div class="why-grid">
-      <div class="why-card">
-        <h3>A working project</h3>
-        <p>Not a tutorial copy — a project you built, can explain, and can show in an interview.</p>
+      <div>
+        <div class="section-eyebrow">Why Choose Us</div>
+        <h2 class="section-title">We're Here to Grow Your Business Exponentially</h2>
+        <div class="why-items">
+          <div class="why-item">
+            <div class="why-num">01</div>
+            <div class="why-body">
+              <h4>AI-First Approach</h4>
+              <p>Every solution we build integrates intelligent automation and data-driven decision-making to maximize efficiency and ROI.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-num">02</div>
+            <div class="why-body">
+              <h4>ISO Certified Quality</h4>
+              <p>Our ISO 9001:2015 certification guarantees consistent, high-quality delivery on every project, every time.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-num">03</div>
+            <div class="why-body">
+              <h4>24/7 Dedicated Support</h4>
+              <p>Round-the-clock support and proactive monitoring ensure your systems run smoothly without interruption.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-num">04</div>
+            <div class="why-body">
+              <h4>Global Client Portfolio</h4>
+              <p>Trusted by businesses across India, New Zealand, and beyond — delivering results with a global mindset.</p>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="why-card">
-        <h3>Mentor access</h3>
-        <p>Direct access to your mentor for the full duration of the program, not just during class hours.</p>
-      </div>
-      <div class="why-card">
-        <h3>Certificate + report</h3>
-        <p>A certificate backed by a documented project report, useful for placements and college submissions.</p>
-      </div>
-      <div class="why-card">
-        <h3>Alumni network</h3>
-        <p>Stay connected with past batches for referrals, doubts, and continued learning.</p>
+      <div class="why-visual">
+        <div class="why-big-stat">
+          <div class="num">5.0 ★</div>
+          <div class="label">Average Google Rating — Central India's Best</div>
+        </div>
+        <div class="why-mini-stats">
+          <div class="mini-stat"><div class="n">70+</div><div class="l">Happy Clients</div></div>
+          <div class="mini-stat"><div class="n">100+</div><div class="l">Projects</div></div>
+          <div class="mini-stat"><div class="n">22+</div><div class="l">Team Members</div></div>
+          <div class="mini-stat"><div class="n">5+</div><div class="l">Years Active</div></div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="contact" id="contact">
-  <div class="section__inner contact__grid">
-    <div class="contact__info">
-      <p class="eyebrow eyebrow--dark">GET IN TOUCH</p>
-      <h2 class="section__title">Tell us what you want to build</h2>
-      <p class="body-lg">Fill the form and a mentor will reach out within one working day — or contact us directly.</p>
-      <ul class="contact__details">
-        <li><span>Location</span>Nagpur,Maharashtra, India</li>
-        <li><span>Email</span>hello@asterisctechnocart.in</li>
-        <li><span>Phone</span>+91 90000 00000</li>
-      </ul>
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-eyebrow">Pricing Plans</div>
+      <h2 class="section-title">Transparent & Competitive Pricing</h2>
+      <p class="section-desc">Choose the plan that fits your business size. All plans include our dedicated support and quality guarantee.</p>
     </div>
-
-    <form class="contact__form" id="contactForm">
-      <div class="form__row">
-        <label for="name">Full name</label>
-        <input type="text" id="name" name="name" required placeholder="Your name">
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="plan-name">Basic</div>
+        <div class="plan-sub">For Small Businesses</div>
+        <div class="plan-price">$49<span>/mo</span></div>
+        <hr class="plan-divider">
+        <ul class="plan-features">
+          <li>Responsive Web Design</li>
+          <li>HTML5 & CSS3</li>
+          <li>Bootstrap v5</li>
+          <li>Cross-browser Support</li>
+          <li>Basic SEO Setup</li>
+        </ul>
+        <button class="btn-plan">Get Started</button>
       </div>
-      <div class="form__row form__row--split">
-        <div>
-          <label for="email">Email</label>
-          <input type="email" id="email" name="email" required placeholder="you@email.com">
-        </div>
-        <div>
-          <label for="phone">Phone</label>
-          <input type="tel" id="phone" name="phone" required placeholder="10-digit number">
-        </div>
+      <div class="pricing-card popular">
+        <div class="popular-badge">Most Popular</div>
+        <div class="plan-name">Standard</div>
+        <div class="plan-sub">For Growing Businesses</div>
+        <div class="plan-price">$99<span>/mo</span></div>
+        <hr class="plan-divider">
+        <ul class="plan-features">
+          <li>Everything in Basic</li>
+          <li>E-Commerce Features</li>
+          <li>Payment Gateway</li>
+          <li>Digital Marketing</li>
+          <li>Priority Support</li>
+        </ul>
+        <button class="btn-plan">Get Started</button>
       </div>
-      <div class="form__row">
-        <label for="course">Course of interest</label>
-        <select id="course" name="course" required>
-          <option value="" disabled selected>Select a program</option>
-          <option>Full stack Development</option>
-          <option>Web Development (MERN)</option>
-          <option>Data science</option>
-          <option>Artificial Intilligence</option>
-          <option>Data Analytics</option>
-          <option>Final Year Project Mentorship</option>
-          <option>Not sure yet</option>
-        </select>
+      <div class="pricing-card">
+        <div class="plan-name">Advanced</div>
+        <div class="plan-sub">For Large Enterprises</div>
+        <div class="plan-price">$149<span>/mo</span></div>
+        <hr class="plan-divider">
+        <ul class="plan-features">
+          <li>Everything in Standard</li>
+          <li>AI/ML Integration</li>
+          <li>Cloud Infrastructure</li>
+          <li>Custom Mobile App</li>
+          <li>24/7 Dedicated Team</li>
+        </ul>
+        <button class="btn-plan">Get Started</button>
       </div>
-      <div class="form__row">
-        <label for="message">Message</label>
-        <textarea id="message" name="message" rows="4" placeholder="Tell us a bit about what you're looking for"></textarea>
-      </div>
-      <button type="submit" class="btn btn--primary btn--block" id="submitBtn">Send message</button>
-      <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
-    </form>
+    </div>
   </div>
 </section>
 
-<footer class="footer">
-  <div class="section__inner footer__inner">
-    <a href="#top" class="brand brand--footer">
-      <span class="brand__mark">*</span>
-      <span class="brand__word">Asterisc<small>Technocart</small></span>
-    </a>
-    <nav class="footer__links">
-      <a href="#about">About</a>
-      <a href="#programs">Programs</a>
-      <a href="#roadmap">Roadmap</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <p class="footer__copy">© <span id="year"></span> Asterisc Technocart. All rights reserved.</p>
+<!-- CAREERS & INTERNSHIP -->
+<section class="opp-section" id="careers">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-eyebrow">Opportunities</div>
+      <h2 class="section-title">Grow Your Career with Us</h2>
+      <p class="section-desc">Join a passionate team that values innovation, growth, and work-life balance.</p>
+    </div>
+    <div class="opp-grid">
+      <!-- Career Card -->
+      <div class="opp-card">
+        <div class="opp-card-bg" style="background:linear-gradient(135deg,#1a0d3d,#6C3FC5)"></div>
+        <!-- Decorative -->
+        <div style="position:absolute;top:30px;right:30px;font-size:5rem;z-index:1;opacity:0.25">💼</div>
+        <div class="opp-card-overlay"></div>
+        <div class="opp-card-content">
+          <span class="opp-tag">Career Openings</span>
+          <h3>Build Your Professional Career</h3>
+          <div class="opp-roles">
+            <span class="role-tag">Web Developer</span>
+            <span class="role-tag">AI/ML Engineer</span>
+            <span class="role-tag">Android Dev</span>
+            <span class="role-tag">Digital Marketer</span>
+            <span class="role-tag">UI/UX Designer</span>
+          </div>
+          <p>Join a team where every individual gets equal growth opportunities, great exposure, and a progressive career path. We believe in work-life balance and people-first culture.</p>
+          <a href="#" class="btn-opp">View All Openings →</a>
+        </div>
+      </div>
+      <!-- Internship Card -->
+      <div class="opp-card" id="internship">
+        <div class="opp-card-bg" style="background:linear-gradient(135deg,#7C2D12,#F97316)"></div>
+        <div style="position:absolute;top:30px;right:30px;font-size:5rem;z-index:1;opacity:0.25">🎓</div>
+        <div class="opp-card-overlay"></div>
+        <div class="opp-card-content">
+          <span class="opp-tag">Internships</span>
+          <h3>Kickstart with an Internship</h3>
+          <div class="opp-roles">
+            <span class="role-tag">Offline / Online</span>
+            <span class="role-tag">6 Months</span>
+            <span class="role-tag">Nagpur Based</span>
+            <span class="role-tag">Certificate</span>
+          </div>
+          <p>Learn real-world skills with hands-on projects. Our internship program gives students direct industry experience with mentoring from expert professionals.</p>
+          <a href="#" class="btn-opp">Apply for Internship →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="blog-section" id="blog">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:56px;">
+      <div>
+        <div class="section-eyebrow">Latest Articles</div>
+        <h2 class="section-title" style="margin-bottom:0">Blog & Tech Insights</h2>
+      </div>
+      <a href="#" style="color:var(--brand);font-weight:600;font-size:0.9rem;text-decoration:none;">View All Articles →</a>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card">
+        <div class="blog-img" style="background:linear-gradient(135deg,#6C3FC5,#9B6FE8)">
+          🤖
+          <span class="blog-cat">AI/ML</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-meta"><span>June 2025</span><span>5 min read</span></div>
+          <h3>How AI is Revolutionizing Business Automation in 2025</h3>
+          <p>Discover how machine learning models are transforming everyday business workflows, reducing costs, and driving smarter decisions.</p>
+          <a href="#" class="read-more">Read Article →</a>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img" style="background:linear-gradient(135deg,#F97316,#FBBF24)">
+          ☁️
+          <span class="blog-cat">Cloud</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-meta"><span>May 2025</span><span>4 min read</span></div>
+          <h3>Top 5 Cloud Migration Strategies for SMEs</h3>
+          <p>Moving to the cloud doesn't have to be complicated. Here are proven strategies to migrate your business efficiently and securely.</p>
+          <a href="#" class="read-more">Read Article →</a>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img" style="background:linear-gradient(135deg,#10A37F,#34D399)">
+          📱
+          <span class="blog-cat">Mobile Dev</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-meta"><span>April 2025</span><span>6 min read</span></div>
+          <h3>React Native vs Flutter: Which to Choose for Your Next App?</h3>
+          <p>A deep technical comparison of the two leading cross-platform frameworks — performance, ecosystem, and use-case breakdown.</p>
+          <a href="#" class="read-more">Read Article →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO & PHOTO SECTION -->
+<section class="media-section">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-eyebrow" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8)">Our Work</div>
+      <h2 class="section-title">See Our Projects in Action</h2>
+      <p class="section-desc">From live demos to project walkthroughs — explore our portfolio visually.</p>
+    </div>
+    <div class="media-tabs">
+      <button class="media-tab active" onclick="showMedia('video',this)">▶ Video Showcase</button>
+      <button class="media-tab" onclick="showMedia('photo',this)">📷 Photo Gallery</button>
+    </div>
+    <div id="video-section">
+      <div class="video-showcase">
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(108,63,197,0.3),rgba(13,10,30,0.8));"></div>
+        <div style="text-align:center;z-index:1;position:relative">
+          <div class="video-play-btn">▶</div>
+          <p style="color:rgba(255,255,255,0.7);font-size:0.88rem;margin-top:20px">Asterisc Technocrat — Company Overview 2025</p>
+        </div>
+        <div class="video-label">🎬 3:42 mins · HD Quality</div>
+      </div>
+    </div>
+    <div id="photo-section" style="display:none">
+      <div class="photo-grid">
+        <div class="photo-item" style="background:linear-gradient(135deg,rgba(108,63,197,0.3),rgba(13,10,30,0.6))">🖥️</div>
+        <div class="photo-item" style="background:linear-gradient(135deg,rgba(249,115,22,0.3),rgba(13,10,30,0.6))">📊</div>
+        <div class="photo-item" style="background:linear-gradient(135deg,rgba(16,163,127,0.3),rgba(13,10,30,0.6))">🤖</div>
+        <div class="photo-item" style="background:linear-gradient(135deg,rgba(59,130,246,0.3),rgba(13,10,30,0.6))">🌐</div>
+        <div class="photo-item" style="background:linear-gradient(135deg,rgba(168,85,247,0.3),rgba(13,10,30,0.6))">📱</div>
+        <div class="photo-item" style="background:linear-gradient(135deg,rgba(245,158,11,0.3),rgba(13,10,30,0.6))">🎨</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS / RATINGS -->
+<section class="testi-section" id="testimonials">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-eyebrow">Client Reviews</div>
+      <h2 class="section-title">What Our Clients Say</h2>
+      <p class="section-desc">We've built lasting relationships with clients across the globe through exceptional quality and service.</p>
+    </div>
+    <div class="testi-grid" style="margin-top:56px">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Asterisc Technocrat worked incredibly hard and took ownership of the best quality product development. I would highly recommend them for any software project."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">NP</div>
+          <div>
+            <div class="testi-name">Nick Parkin</div>
+            <div class="testi-role">Fresh Homes, New Zealand</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Great architecture creativity skills, great ideas, and the best experience creating many different types of apps. Very thankful to your company."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">MH</div>
+          <div>
+            <div class="testi-name">Mitch Horton</div>
+            <div class="testi-role">PPS Group, New Zealand</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"From first contact to deployment, it has been completely professional. Asterisc helped us build and fine-tune our new platform with amazing dedication."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">GR</div>
+          <div>
+            <div class="testi-name">Gaurav Rathi</div>
+            <div class="testi-role">Heat Finder, New Zealand</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team-section">
+  <div class="container">
+    <div class="text-center">
+      <div class="section-eyebrow">Our Team</div>
+      <h2 class="section-title">Professional Experts Ready to Help</h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar-wrap"><div class="team-avatar">CB</div></div>
+        <div class="team-body">
+          <div class="team-name">Chandrakant Bobade</div>
+          <div class="team-role">Founder & CEO</div>
+          <div class="team-social">
+            <a class="social-btn" href="#">in</a>
+            <a class="social-btn" href="#">tw</a>
+          </div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar-wrap"><div class="team-avatar" style="background:linear-gradient(135deg,#F97316,#FBBF24)">SB</div></div>
+        <div class="team-body">
+          <div class="team-name">Shrikant Bobade</div>
+          <div class="team-role">Director</div>
+          <div class="team-social">
+            <a class="social-btn" href="#">in</a>
+            <a class="social-btn" href="#">tw</a>
+          </div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar-wrap"><div class="team-avatar" style="background:linear-gradient(135deg,#10A37F,#34D399)">PS</div></div>
+        <div class="team-body">
+          <div class="team-name">Pooja Sao</div>
+          <div class="team-role">Manager & Instructor</div>
+          <div class="team-social">
+            <a class="social-btn" href="#">in</a>
+            <a class="social-btn" href="#">tw</a>
+          </div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar-wrap"><div class="team-avatar" style="background:linear-gradient(135deg,#3B82F6,#6366F1)">HK</div></div>
+        <div class="team-body">
+          <div class="team-name">Haris Khan</div>
+          <div class="team-role">Web Developer</div>
+          <div class="team-social">
+            <a class="social-btn" href="#">in</a>
+            <a class="social-btn" href="#">tw</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="contact-left">
+        <h2>Let's Build Something Amazing Together</h2>
+        <p>Ready to transform your business with AI and cutting-edge technology? Get a free consultation — our experts will reach out within 24 hours.</p>
+        <div class="contact-info-list">
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📍</div>
+            <div class="contact-info-text">
+              <div class="label">Address</div>
+              <div class="val">151, Friends Colony, Katol Road, Nagpur</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📞</div>
+            <div class="contact-info-text">
+              <div class="label">Phone</div>
+              <div class="val">+91-7744822228</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">✉️</div>
+            <div class="contact-info-text">
+              <div class="label">Email</div>
+              <div class="val">hello@asterisc.in</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form-card">
+        <div class="form-title">Request a Free Quote</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="John">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Doe">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="john@company.com">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+91 98765 43210">
+        </div>
+        <div class="form-group">
+          <label>Select Service</label>
+          <select>
+            <option>Website Design</option>
+            <option>AI / Machine Learning</option>
+            <option>Mobile Application</option>
+            <option>Digital Marketing</option>
+            <option>Cloud Solutions</option>
+            <option>E-Commerce</option>
+            <option>Data Analysis</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Your Message</label>
+          <textarea placeholder="Tell us about your project..."></textarea>
+        </div>
+        <button class="btn-submit">🚀 Send Request — It's Free</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo">
+          <div class="logo-icon">AT</div>
+          <div>
+            <div class="logo-text" style="color:#fff">AsteriscTechnocrat</div>
+            <div class="logo-sub">ISO 9001:2015 Certified</div>
+          </div>
+        </div>
+        <p class="footer-brand-text">Central India's most trusted IT company — delivering AI/ML, Cloud, Web, and Mobile solutions to businesses worldwide since 2018.</p>
+        <div class="footer-social">
+          <a href="https://twitter.com/AsteriscI" target="_blank">tw</a>
+          <a href="https://www.facebook.com/technocrat.asterisc" target="_blank">fb</a>
+          <a href="https://www.linkedin.com/in/asterisc-computer-705522198/" target="_blank">in</a>
+          <a href="https://www.instagram.com/asterisc.in/" target="_blank">ig</a>
+          <a href="https://www.youtube.com/channel/UC874req7IgQzGOZ1MfTMlVA" target="_blank">yt</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul class="footer-links">
+          <li><a href="#">AI & Machine Learning</a></li>
+          <li><a href="#">Website Design</a></li>
+          <li><a href="#">Mobile Applications</a></li>
+          <li><a href="#">Cloud Solutions</a></li>
+          <li><a href="#">Digital Marketing</a></li>
+          <li><a href="#">E-Commerce</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Our Features</a></li>
+          <li><a href="#">Career</a></li>
+          <li><a href="#">Internship</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#">Software Development</a></li>
+          <li><a href="#">IT Consulting</a></li>
+          <li><a href="#">SEO Services</a></li>
+          <li><a href="#">Branding</a></li>
+          <li><a href="#">Web Maintenance</a></li>
+          <li><a href="#">Logo Design</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2018–2025 Asterisc Technocrat Pvt. Ltd. All rights reserved.</p>
+      <p>Designed with ❤️ in Nagpur · <a href="#">Privacy Policy</a> · <a href="#">Terms</a></p>
+    </div>
   </div>
 </footer>
 
-<script src="script.js"></script>
+<script>
+  function showMedia(type, btn) {
+    document.getElementById('video-section').style.display = type === 'video' ? 'block' : 'none';
+    document.getElementById('photo-section').style.display = type === 'photo' ? 'block' : 'none';
+    document.querySelectorAll('.media-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+
+  // Scroll-triggered fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .blog-card, .testi-card, .team-card, .why-item, .opp-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(28px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
 </body>
 </html>
